@@ -1,0 +1,21 @@
+# 의존성
+node_modules/
+
+# 빌드 산출물 (배포 시 Render/Railway가 빌드)
+dist/
+
+# 비밀 — 절대 커밋 금지 (FRED_API_KEY 등은 호스팅 환경변수로 주입)
+.env
+.env.*
+!.env.example
+
+# 대용량/불필요
+package-lock.zip
+*.zip
+_macro_shot.png
+
+# OS/에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
