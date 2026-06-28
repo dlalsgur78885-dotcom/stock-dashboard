@@ -170,6 +170,11 @@ app.use('/dart', proxy('https://opendart.fss.or.kr', (u) => u.replace(/^\/dart/,
 app.use('/github-api', proxy('https://api.github.com', (u) => u.replace(/^\/github-api/, ''), { Accept: 'application/vnd.github+json' }))
 app.use('/github-raw', proxy('https://raw.githubusercontent.com', (u) => u.replace(/^\/github-raw/, '')))
 
+// 배포 진단: 실행 중인 Node 버전·FRED 키 여부 확인 (crumb 문제 원인 추적용)
+app.get('/healthz', (req, res) =>
+  res.json({ ok: true, node: process.version, getSetCookie: typeof new Headers().getSetCookie === 'function', fredKey: !!FRED_API_KEY })
+)
+
 // ───────────────────────── 정적 파일 + SPA fallback ─────────────────────────
 const distDir = path.join(__dirname, 'dist')
 app.use(express.static(distDir))
