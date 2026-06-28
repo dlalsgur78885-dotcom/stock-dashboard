@@ -1,0 +1,14 @@
+# Render Blueprint — 저장소를 Render에 연결하면 이 설정이 자동 적용된다.
+# 배포: https://render.com → New → Blueprint → 이 GitHub 저장소 선택 → FRED_API_KEY 입력
+services:
+  - type: web
+    name: stock-dashboard
+    runtime: node
+    plan: free # 무료 티어(15분 비활성 시 슬립 → 첫 접속만 느림). 항상 켜두려면 starter로.
+    buildCommand: npm install && npm run build
+    startCommand: node server.js
+    envVars:
+      - key: FRED_API_KEY
+        sync: false # Render 대시보드에서 직접 입력(비밀이라 저장소에 안 담음)
+      - key: SEC_UA
+        sync: false # (선택) 본인 연락처 이메일 포함 User-Agent
